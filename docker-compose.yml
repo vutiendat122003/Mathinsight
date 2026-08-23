@@ -1,0 +1,75 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: mathinsight-redis
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+
+  webapi:
+    image: mathinsight-webapi:dev
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mathinsight-webapi
+    ports:
+      - "${WEBAPI_PORT:-8080}:8080"
+    depends_on:
+      - redis
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      Redis__Enabled: "true"
+      Redis__ConnectionString: redis:6379
+      RabbitMQ__Enabled: "false"
+      Cors__AllowedOrigins__0: ${Cors__AllowedOrigins__0:-http://localhost:5173}
+      Cors__AllowedOrigins__1: ${Cors__AllowedOrigins__1:-http://127.0.0.1:5173}
+      ConnectionStrings__DefaultConnection: ${ConnectionStrings__DefaultConnection:-}
+      Jwt__Issuer: MathInsight
+      Jwt__Audience: MathInsightClient
+      Jwt__SigningKey: ${Jwt__SigningKey:-CHANGE_ME_DEV_SECRET_KEY_AT_LEAST_32_CHARS}
+      Cloudinary__CloudName: ${Cloudinary__CloudName:-your-cloud-name}
+      Cloudinary__ApiKey: ${Cloudinary__ApiKey:-your-api-key}
+      Cloudinary__ApiSecret: ${Cloudinary__ApiSecret:-your-api-secret}
+      MistralOcr__ApiKey: ${MistralOcr__ApiKey:-your-api-key}
+      MistralOcr__BaseUrl: ${MistralOcr__BaseUrl:-https://api.mistral.ai}
+      MistralOcr__Model: ${MistralOcr__Model:-mistral-ocr-latest}
+      Chatbot__ApiKey: ${Chatbot__ApiKey:-}
+      Chatbot__Model: ${Chatbot__Model:-gemini-3.1-flash-lite}
+      Smtp__Enabled: "true"
+      Smtp__Host: smtp.gmail.com
+      Smtp__Port: "587"
+      Smtp__Username: ${Smtp__Username:-}
+      Smtp__Password: ${Smtp__Password:-}
+      Smtp__FromAddress: ${Smtp__FromAddress:-}
+      Smtp__FromName: MathInsight
+      Smtp__EnableSsl: "true"
+      FrontendBaseUrl: ${FrontendBaseUrl:-http://localhost:5173}
+      GoogleOAuth__ClientId: ${GoogleOAuth__ClientId:-}
+      GoogleOAuth__ClientSecret: ${GoogleOAuth__ClientSecret:-}
+      GoogleOAuth__RedirectUri: http://localhost:8080/api/v1/auth/google/callback
+    restart: on-failure
+
+  frontend:
+    image: mathinsight-frontend:dev
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: mathinsight-frontend
+    ports:
+      - "${FRONTEND_PORT:-5173}:5173"
+    depends_on:
+      - webapi
+    environment:
+      VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8080}
+      VITE_ENABLE_MOCK_FALLBACK: ${VITE_ENABLE_MOCK_FALLBACK:-false}
+      CHOKIDAR_USEPOLLING: "true"
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0 --port 5173"
+    restart: on-failure
+
+volumes:
+  redis_data:
+  frontend_node_modules:

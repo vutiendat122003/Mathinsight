@@ -1,0 +1,334 @@
+@import "tailwindcss";
+
+@theme {
+  --color-on-secondary-fixed: #1a1b22;
+  --color-inverse-on-surface: #eff0fa;
+  --color-primary: #0058be;
+  --color-on-secondary-container: #63646c;
+  --color-inverse-primary: #adc6ff;
+  --color-on-tertiary-container: #fffbff;
+  --color-primary-fixed-dim: #adc6ff;
+  --color-surface-container-low: #f2f3fd;
+  --color-secondary-container: #e3e1ec;
+  --color-on-error: #ffffff;
+  --color-secondary: #5d5e66;
+  --color-tertiary: #924700;
+  --color-surface-bright: #f9f9ff;
+  --color-outline-variant: #c2c6d6;
+  --color-background: #f9f9ff;
+  --color-error-container: #ffdad6;
+  --color-primary-container: #2170e4;
+  --color-tertiary-fixed: #ffdcc6;
+  --color-amber-warning: #F59E0B;
+  --color-on-secondary: #ffffff;
+  --color-whisper-border: rgba(226, 232, 240, 0.5);
+  --color-emerald-success: #10B981;
+  --color-on-tertiary-fixed-variant: #723600;
+  --color-error: #ba1a1a;
+  --color-surface-dim: #d8d9e3;
+  --color-secondary-fixed: #e3e1ec;
+  --color-inverse-surface: #2e3038;
+  --color-on-tertiary-fixed: #311400;
+  --color-on-surface-variant: #424754;
+  --color-canvas-white: #F9FAFB;
+  --color-on-primary: #ffffff;
+  --color-deep-rose: #E11D48;
+  --color-on-primary-container: #fefcff;
+  --color-surface-variant: #e1e2ec;
+  --color-charcoal-ink: #18181B;
+  --color-on-background: #191b23;
+  --color-on-primary-fixed: #001a42;
+  --color-surface-container: #ecedf7;
+  --color-tertiary-fixed-dim: #ffb786;
+  --color-on-error-container: #93000a;
+  --color-on-secondary-fixed-variant: #46464e;
+  --color-surface: #f9f9ff;
+  --color-surface-container-highest: #e1e2ec;
+  --color-surface-tint: #005ac2;
+  --color-on-tertiary: #ffffff;
+  --color-primary-fixed: #d8e2ff;
+  --color-surface-container-lowest: #ffffff;
+  --color-outline: #727785;
+  --color-surface-container-high: #e6e7f2;
+  --color-pure-surface: #FFFFFF;
+  --color-on-surface: #191b23;
+  --color-on-primary-fixed-variant: #004395;
+  --color-tertiary-container: #b75b00;
+  --color-secondary-fixed-dim: #c6c5cf;
+
+  --radius-DEFAULT: 0.25rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2.5xl: 2.5rem;
+
+  --spacing-gutter: 1.5rem;
+  --spacing-sidebar-width: 280px;
+  --spacing-header-height: 64px;
+  --spacing-density-unit: 4px;
+  --spacing-container-margin: 2rem;
+
+  --font-body: Geist, sans-serif;
+  --font-mono: JetBrains Mono, monospace;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-on-background);
+  font-family: var(--font-body);
+}
+
+.diffused-shadow { box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.05); }
+.glass-panel { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(226, 232, 240, 0.5); }
+
+/* Keep existing MVP styles for backwards compatibility with student views */
+:root {
+  color: #e2e8f0;
+  background: #080c14;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 32px;
+}
+
+.page-centered {
+  display: grid;
+  place-items: center;
+}
+
+.card {
+  border: 1px solid #1e293b;
+  border-radius: 20px;
+  background: #0f172a;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 0.25);
+}
+
+.auth-card {
+  width: min(560px, 100%);
+  padding: 32px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.panel {
+  padding: 20px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #38bdf8;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.muted {
+  color: #94a3b8;
+}
+
+.danger {
+  color: #f87171;
+}
+
+@keyframes mi-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes mi-drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes mi-answer-switch {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes mi-chip-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.mi-backdrop-in {
+  animation: mi-backdrop-in 180ms ease-out both;
+}
+
+.mi-drawer-in {
+  animation: mi-drawer-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.mi-answer-switch {
+  animation: mi-answer-switch 180ms ease-out both;
+}
+
+.mi-chip-in {
+  animation: mi-chip-in 140ms ease-out both;
+}
+
+@keyframes mi-backdrop-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes mi-drawer-out {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+@keyframes mi-panel-down {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mi-backdrop-out {
+  animation: mi-backdrop-out 180ms ease-in both;
+}
+
+.mi-drawer-out {
+  animation: mi-drawer-out 180ms ease-in both;
+}
+
+.mi-panel-down {
+  animation: mi-panel-down 160ms ease-out both;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100%) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.mi-line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* --- SIMPLE DARK MODE --- */
+html.dark {
+  filter: invert(0.93) hue-rotate(180deg);
+  background-color: #f9f9ff;
+}
+
+html.dark img, 
+html.dark video, 
+html.dark iframe,
+html.dark .mjx-container,
+html.dark .katex {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* ── Thin scrollbar for overflow containers ── */
+.overflow-y-auto::-webkit-scrollbar {
+  width: 5px;
+}
+.overflow-y-auto::-webkit-scrollbar-track {
+  background: transparent;
+}
+.overflow-y-auto::-webkit-scrollbar-thumb {
+  background-color: var(--color-outline-variant, #c4c6d0);
+  border-radius: 99px;
+}
+.overflow-y-auto::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-outline, #74767f);
+}
+
+/* ── Markdown Table Styles ── */
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+.prose th, .prose td {
+  border: 1px solid var(--color-outline-variant, #c2c6d6);
+  padding: 0.5rem 0.75rem;
+  text-align: center;
+}
+.prose th {
+  background-color: var(--color-surface-container-low, #f2f3fd);
+  font-weight: 700;
+}
+
+/* ── Scoped MathMarkdown KaTeX display overflow ── */
+.math-markdown .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 0.25rem;
+}
+
